@@ -46,7 +46,21 @@ Then add it to a sketch:
 | `dot(uint8_t cell, uint8_t n)` | True if dot `n` (1..6) is raised. |
 | `capitalSign()` | The cell shown before a capital letter. |
 | `numberSign()` | The cell shown before a number. |
-| `textToCells(text, cells, maxCells)` | Turn text into cells, adding capital and number signs. Returns the count. |
+| `letterSign()` | The cell that ends a number, so a following letter is read as a letter. |
+| `textToCells(text, cells, maxCells)` | Turn text into cells, adding capital, number, and letter signs. Returns the count. |
+| `cellsToText(cells, count, text, maxLen)` | Turn cells back into text. Reads the signs, so capitals and digits come back as written. Returns the length. |
+
+Punctuation uses the single-cell English Braille forms. `(` and `)` share one cell, so a decoded cell comes back as `(`.
+
+### Round trip
+
+```cpp
+uint8_t cells[64];
+char    back[64];
+
+size_t n = Braille.textToCells("Hello 2026", cells, 64);
+Braille.cellsToText(cells, n, back, 64);   // back == "Hello 2026"
+```
 
 ## Examples
 
@@ -59,4 +73,4 @@ Then add it to a sketch:
 
 ## License
 
-Apache 2.0. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
